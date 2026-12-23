@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Solar Permaculture &amp; Biodiversity Hub | DIY Off-Grid Drip &amp; LoRa Kit</title>
+    <meta
+      name="description"
+      content="Free MIT open-source 12V solar permaculture soil sensor, fail-safe drip irrigation, and acoustic bird/pollinator biodiversity hub with 7-day simulator, visual assembly posters, and printable Shopkeeper Cards."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://open-permaculture-biohub-kit.yamesai.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Open Solar Permaculture &amp; Biodiversity Hub | DIY Off-Grid Kit" />
+    <meta
+      property="og:description"
+      content="Build an off-grid 12V solar soil moisture, smart drip irrigation, and acoustic pollinator/bird biodiversity hub using locally sourced parts and open MIT plans."
+    />
+    <meta property="og:url" content="https://open-permaculture-biohub-kit.yamesai.workers.dev/" />
+    <meta property="og:site_name" content="OpenSourceAlternativeEnergy" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open Solar Permaculture &amp; Biodiversity Hub Simulator" />
+    <meta
+      name="twitter:description"
+      content="Simulate 7 days of mulched soil moisture, solar LiFePO4 autonomy, fail-safe drip valves, and biodiversity scoring—plus printable Shopkeeper Cards."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Open Solar Permaculture & Biodiversity Hub Simulator",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web Browser",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "url": "https://open-permaculture-biohub-kit.yamesai.workers.dev/",
+            "description": "Free 7-day browser simulator for testing mulched soil moisture, 12V solar LiFePO4 battery sizing, fail-safe drip irrigation valves, and on-device bird/pollinator acoustic biodiversity scoring."
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "Open-Source 12V Solar Permaculture Irrigation & Biodiversity Hub Plans",
+            "description": "MIT-licensed hardware plans, illustrated beginner assembly posters, local Shopkeeper Cards, ESP32/Pico 2 firmware, and UN SDG 2/6/13/15 open telemetry.",
+            "author": {
+              "@type": "Organization",
+              "name": "OpenSourceAlternativeEnergy",
+              "url": "https://github.com/yamesAI/open-permaculture-biohub-kit"
+            },
+            "dateModified": "2026-12-23",
+            "inLanguage": "en",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://open-permaculture-biohub-kit.yamesai.workers.dev/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why use capacitive soil moisture sensors instead of bare metal forks?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bare metal resistive soil forks corrode within weeks in damp soil and leach copper or zinc ions into edible vegetable beds. Coated capacitive probes (with silicone sealed over the top electronics) last seasons without polluting soil."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the hub measure bird and pollinator biodiversity without recording private voices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The optional INMP441 MEMS microphone computes a numeric Acoustic Complexity Index (ACI) in the 2-8 kHz bird and pollinator band directly on the ESP32/Pico 2 board—no raw voice audio is saved or transmitted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to the water valve if the battery dies or a sensor wire breaks?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The kit mandates a 12V Normally-Closed (NC) solenoid valve with a 10 kOhm gate pull-down resistor plus firmware open/short probe fault lockout, daily water caps, and frost lockout so power loss or broken wires always shut water OFF."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">
+          🌱 Open Permaculture &amp; BioHub Kit
+          <span class="brand-badge">MIT Open Plans · 12V Solar</span>
+        </a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#simulator">7-Day Simulator</a>
+          <a href="#beginner-guide">Visual Guide &amp; Shop Cards</a>
+          <a href="#sizing-table">Sizing Table</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/yamesAI/open-permaculture-biohub-kit" target="_blank" rel="noopener">GitHub ↗</a>
+          <button type="button" id="btn-theme" class="btn-mini">🌓 Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="card hero">
+        <h1>Open Solar Permaculture, Drip Irrigation &amp; Biodiversity Hub</h1>
+        <p>
+          Build an off-grid <strong>12&nbsp;V solar soil-moisture controller, fail-safe drip valve, and privacy-safe bird/pollinator acoustic monitor</strong> using generic local parts—no proprietary cloud, no subscriptions, and zero engineering background required.
+        </p>
+        <div class="safety-note" role="note">
+          <strong>⚠️ Safety &amp; Honesty Notice:</strong> Free MIT open-source plans only (<strong>not certified</strong>). Uses safe extra-low-voltage 12&nbsp;V DC solar power—never mix 120&nbsp;V/230&nbsp;V wall AC or DIY raw lithium cells. All water-saving and ecological metrics are <code>modeled_estimate</code> (<code>verified: false</code>).
+        </div>
+      </section>
+
+      <!-- Interactive 7-Day Simulator -->
+      <section id="simulator" class="card" aria-labelledby="sim-heading">
+        <h2 id="sim-heading" style="margin-top:0;">7-Day Soil-Water-Solar &amp; Biodiversity Simulator</h2>
+        <div class="preset-row" role="group" aria-label="Climate and safety presets">
+          <button type="button" class="btn" data-preset="med_mulched" aria-pressed="true">🌿 Mediterranean Mulched Bed</button>
+          <button type="button" class="btn" data-preset="arid_heatwave" aria-pressed="false">☀️ Arid Heatwave (39 °C)</button>
+          <button type="button" class="btn" data-preset="rainy_forest" aria-pressed="false">🌧️ Cloudy Food Forest (3 Cloudy Days)</button>
+          <button type="button" class="btn" data-preset="fault_probe" aria-pressed="false">🛑 Safety Test: Unplugged Probe</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="controls">
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-mulch">Organic Mulch Depth</label><output id="out-mulch">8 cm</output></div>
+              <input id="in-mulch" type="range" min="0" max="12" step="1" value="8" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-dry">Start Watering Below Soil %</label><output id="out-dry">32%</output></div>
+              <input id="in-dry" type="range" min="20" max="45" step="1" value="32" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-temp">Peak Daytime Air Temp</label><output id="out-temp">31 °C</output></div>
+              <input id="in-temp" type="range" min="12" max="44" step="1" value="31" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-rain">Day-3 Rain Event</label><output id="out-rain">6 mm</output></div>
+              <input id="in-rain" type="range" min="0" max="24" step="2" value="6" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-solar">12 V Solar Panel</label><output id="out-solar">15 W</output></div>
+              <input id="in-solar" type="range" min="5" max="30" step="5" value="15" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-batt">12.8 V LiFePO4 Battery</label><output id="out-batt">8 Ah</output></div>
+              <input id="in-batt" type="range" min="4" max="20" step="2" value="8" />
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-head"><label for="in-clouds">Consecutive Cloudy Days</label><output id="out-clouds">1 d</output></div>
+              <input id="in-clouds" type="range" min="0" max="4" step="1" value="1" />
+            </div>
+            <div class="ctrl-group">
+              <label for="in-habitat" style="font-size:0.84rem; font-weight:600;">Pollinator &amp; Bird Habitat (SDG 15)</label>
+              <select id="in-habitat">
+                <option value="food_forest">Food Forest + Native Flowers (Rich)</option>
+                <option value="hedgerow">Garden + Flowering Hedgerow (Medium)</option>
+                <option value="bare">Bare Lawn / Monoculture (Low)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="in-fault" style="font-size:0.84rem; font-weight:600;">Inject Hardware / Weather Fault</label>
+              <select id="in-fault">
+                <option value="none">Normal Operation</option>
+                <option value="soil_open">Unplugged Soil Probe (Fail-Safe Lock)</option>
+                <option value="frost_night">Nighttime Frost (-1 °C Valve Lock)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="kpi-lbl">Water Saved (SDG 6)</div>
+                <div class="kpi-val" id="kpi-water">0%</div>
+                <div class="kpi-sub" id="kpi-water-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Mean Soil Moisture</div>
+                <div class="kpi-val" id="kpi-soil">0%</div>
+                <div class="kpi-sub" id="kpi-soil-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Bio-Acoustic (SDG 15)</div>
+                <div class="kpi-val" id="kpi-bio">0/100</div>
+                <div class="kpi-sub" id="kpi-bio-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Min LiFePO4 Battery</div>
+                <div class="kpi-val" id="kpi-batt">13.2 V</div>
+                <div class="kpi-sub" id="kpi-batt-sub">—</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Flood Safety Gate</div>
+                <div class="kpi-val" id="kpi-status">PASS</div>
+                <div class="kpi-sub" id="kpi-status-sub">—</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-head">
+                <span>7-Day Root-Zone Soil Moisture, Rain &amp; Smart Drip Pulses</span>
+                <div class="legend">
+                  <span><i class="dot" style="background:#059669"></i>Soil %</span>
+                  <span><i class="dot" style="background:#d97706"></i>Dry Trigger</span>
+                  <span><i class="dot" style="background:#10b981"></i>Drip Pulse</span>
+                  <span><i class="dot" style="background:#3b82f6"></i>Rain</span>
+                </div>
+              </div>
+              <canvas id="chart-soil" class="sim-canvas" aria-label="7-day soil moisture and drip irrigation chart"></canvas>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-head">
+                <span>LiFePO4 Battery Charge (%) &amp; Dawn/Dusk Bird/Pollinator Index</span>
+                <div class="legend">
+                  <span><i class="dot" style="background:#7c3aed"></i>Battery SOC %</span>
+                  <span><i class="dot" style="background:#d97706"></i>Bio-Acoustic Index (0–100)</span>
+                </div>
+              </div>
+              <canvas id="chart-bio" class="sim-canvas" aria-label="7-day battery state of charge and biodiversity acoustic index chart"></canvas>
+              <div id="scrub-readout" class="scrub-line"></div>
+            </div>
+
+            <div class="telem-bar">
+              <div>
+                <div style="font-size:0.72rem; font-weight:700; color:var(--muted);">OPEN TELEMETRY ($PBH,1 · UNVERIFIED ESTIMATE)</div>
+                <code id="telem-sample"></code>
+              </div>
+              <button type="button" id="btn-export-sdg" class="btn btn-primary">⬇ Download sdg-impact-v1.json</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beginner Visual Guide & Printable Shopkeeper Cards -->
+      <section id="beginner-guide" class="card" aria-labelledby="beg-heading">
+        <h2 id="beg-heading" style="margin-top:0;">Illustrated Beginner Guide &amp; Printable “Show This to the Shopkeeper” Cards</h2>
+        <p style="margin-top:0; color:var(--muted); font-size:0.9rem;">
+          Never built electronics before? Tap either illustrated poster to open full-size or print the local Shopkeeper Cards below to carry into any neighborhood store!
+        </p>
+
+        <div class="poster-grid" aria-label="Illustrated permaculture hub assembly diagrams">
+          <figure class="poster-card">
+            <a href="./images/biohub-5-pieces-overview.jpg" target="_blank" rel="noopener" title="Open full-size garden hub overview">
+              <img src="./images/biohub-5-pieces-overview.jpg" alt="Open-source solar permaculture garden and biodiversity monitoring hub cutaway showing 5 numbered pieces: 12V Solar and LiFePO4 Battery, 5A Red-Wire Fuse and Controller, Soil Probes and White Shade Air Sensor, 12V Fail-Safe Drip Valve, and Tiny Brain with Biodiversity Mic and LoRa" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>
+              <strong>Diagram A · How the 5 Main Pieces Work in Your Garden</strong> — Safe 12&nbsp;V solar, capacitive probes, &amp; rain-barrel drip valve. <a href="./images/biohub-5-pieces-overview.jpg" target="_blank" rel="noopener" class="no-print">Open Full Size ↗</a>
+            </figcaption>
+          </figure>
+          <figure class="poster-card">
+            <a href="./images/biohub-step-by-step-guide.jpg" target="_blank" rel="noopener" title="Open full-size 4-step assembly sheet">
+              <img src="./images/biohub-step-by-step-guide.jpg" alt="4-step permaculture hub safety sheet: 1. Silicone Waterproof Soil Probe Top Only and Glass Water Test, 2. Drill Box Holes on Bottom Only with Drip Loops, 3. 1N4007 Diode Silver Stripe to +12V and 5A Red Fuse, 4. Connect Battery First then Solar Panel and Bucket Test" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>
+              <strong>Diagram B · 4-Step Mistake-Proof Assembly Sheet</strong> — Silicone probe sealing, bottom-only holes, valve diode polarity, &amp; battery-first solar rule. <a href="./images/biohub-step-by-step-guide.jpg" target="_blank" rel="noopener" class="no-print">Open Full Size ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div id="live-permaculture-tip" class="recipe-banner" aria-live="polite"></div>
+
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="Filter shopping cards">
+            <button type="button" class="btn" data-skill-filter="all" aria-pressed="true">All Core Parts</button>
+            <button type="button" class="btn" data-skill-filter="easy" aria-pressed="false">🟢 Anyone Can Do</button>
+            <button type="button" class="btn" data-skill-filter="shop" aria-pressed="false">🟡 Local Shop Help</button>
+            <button type="button" class="btn" data-skill-filter="optional" aria-pressed="false">🟣 Optional Bio / LoRa</button>
+          </div>
+          <button type="button" id="btn-print-cards" class="btn btn-primary">🖨️ Print / Save PDF Shopkeeper Cards</button>
+        </div>
+
+        <div id="shopkeeper-cards-host" class="shop-grid"></div>
+
+        <div class="steps-grid no-print" aria-label="5-step beginner build roadmap">
+          <div class="step-tile">
+            <strong>Step 1 · 10-Min Table Win 🟢</strong>
+            Plug your $5 Pico 2 (drag-and-drop <code>.uf2</code>) or ESP32 (ESP Web Tools) into USB and plug in the 4-wire OLED screen first.
+          </div>
+          <div class="step-tile">
+            <strong>Step 2 · Silicone &amp; Glass Test 🟢</strong>
+            Seal ONLY the top electronics edge of both capacitive probes with silicone. Dip blades in water to confirm <code>0% → 100%</code>.
+          </div>
+          <div class="step-tile">
+            <strong>Step 3 · Bottom Holes &amp; 5 A Fuse 🟡</strong>
+            Drill cable holes on the BOTTOM of the box only. Put the 5 A fuse on the RED (+) wire and the <code>1N4007</code> diode (silver stripe → <code>+12 V</code>) across the valve.
+          </div>
+          <div class="step-tile">
+            <strong>Step 4 · Phone Photo Check 📸</strong>
+            Before connecting the battery, take one bright overhead photo of your open box and run the safety check prompt below.
+          </div>
+          <div class="step-tile">
+            <strong>Step 5 · Battery First &amp; Bucket Test 🟢</strong>
+            Connect <strong>Battery FIRST</strong>, then <strong>Solar Panel SECOND</strong>! Test the drip valve over a bucket and verify wet soil stops water instantly.
+          </div>
+        </div>
+
+        <div class="photo-check-box no-print">
+          <strong>📸 30-Second Phone Photo Safety Check (Before Connecting Battery!)</strong>
+          <p style="margin:0.35rem 0 0.65rem; font-size:0.86rem; color:var(--muted);">
+            Snap one clear photo of your open control box, then copy this prompt into Gemini (or text it to a local mentor) to catch reversed <code>+</code>/<code>−</code> wires, missing diodes, or loose copper strands before powering up:
+          </p>
+          <button type="button" id="btn-copy-photo-prompt" class="btn btn-primary">📋 Copy Phone Photo Safety Prompt</button>
+        </div>
+      </section>
+
+      <!-- Sizing Reference Table -->
+      <section id="sizing-table" class="card">
+        <h2 style="margin-top:0;">Off-Grid Solar Permaculture Hub Sizing Tiers</h2>
+        <div tabindex="0" role="region" aria-label="Sizing reference table" class="table-wrapper">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Site Scale</th>
+                <th>Solar Panel</th>
+                <th>12.8 V LiFePO4</th>
+                <th>Valve Type</th>
+                <th>Comms &amp; Logging</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Backyard / School Raised Bed</th>
+                <td>10 W 12 V</td>
+                <td>6 Ah (~77 Wh)</td>
+                <td>12 V NC gravity-fed (rain barrel)</td>
+                <td>OLED + offline MicroSD</td>
+              </tr>
+              <tr>
+                <th>Market Garden / Permaculture Plot</th>
+                <td>15–20 W 12 V</td>
+                <td>8–12 Ah (~102–154 Wh)</td>
+                <td>12 V NC drip manifold + manual bypass</td>
+                <td>OLED + MicroSD + optional LoRa</td>
+              </tr>
+              <tr>
+                <th>Agroforestry / Wildlife Corridor</th>
+                <td>20–30 W 12 V</td>
+                <td>12–20 Ah (~154–256 Wh)</td>
+                <td>Optional tree-nursery drip line</td>
+                <td>INMP441 Bio-Mic + LoRaWAN (868/915 MHz)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" style="margin-top:0;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Why use capacitive soil moisture sensors instead of bare metal forks?</summary>
+            <p>Bare metal resistive soil forks corrode in 2–4 weeks of damp soil and leach copper/zinc ions into vegetable beds. Sealed capacitive probes (with clear silicone over the top electronics) last seasons cleanly.</p>
+          </details>
+          <details open>
+            <summary>Does the biodiversity microphone record people talking?</summary>
+            <p>No. The optional INMP441 MEMS microphone computes only a numeric Acoustic Complexity Index (2–8 kHz bird/pollinator band) directly on the microcontroller—no raw voice recordings are saved or uploaded.</p>
+          </details>
+          <details>
+            <summary>What happens if a wire breaks or the battery runs low?</summary>
+            <p>Because the kit uses a 12 V Normally-Closed (NC) solenoid valve, a 10 kΩ pull-down resistor, and firmware fault lockouts (`SOIL_OPEN`, `SOIL_SHORT`, `FROST_LOCK`, `DAILY_CAP`, `LOW_BATT`), any fault shuts the water line CLOSED so your rainwater cistern never drains.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MIT License · OpenSourceAlternativeEnergy · Free open plans only (not certified)</span>
+      <span>
+        Other Open Kits:
+        <a href="https://open-ebike-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Open E-Bike Kit</a> ·
+        <a href="https://open-solar-coldroom-kit.yamesai.workers.dev/" target="_blank" rel="noopener">Open Solar Cold Room Kit</a>
+      </span>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# Open Solar LoRaWAN Permaculture & Biodiversity Hub (MIT Open-Source Kit)
+
+> Free, MIT-licensed open-source plans, interactive 7-day soil-water-solar-biodiversity simulator, illustrated beginner assembly posters, and printable local Shopkeeper Cards for off-grid regenerative farming, smart drip irrigation, and acoustic pollinator/bird monitoring.
+
+- Live Simulator & Beginner Portal: https://open-permaculture-biohub-kit.yamesai.workers.dev/
+- GitHub Repository: https://github.com/yamesAI/open-permaculture-biohub-kit
+- Beginner Guide: https://github.com/yamesAI/open-permaculture-biohub-kit/blob/main/START-HERE.md
+- Local Shopping Guide: https://github.com/yamesAI/open-permaculture-biohub-kit/blob/main/SHOPPING-GUIDE.md
+- Safety & Radio Rules: https://github.com/yamesAI/open-permaculture-biohub-kit/blob/main/SAFETY.md
+- UN SDG Impact Methodology (SDG 2, 6, 13, 15): https://github.com/yamesAI/open-permaculture-biohub-kit/blob/main/docs/SDG-IMPACT.md
+- Telemetry Schema ($PBH,1 & sdg-impact-v1): https://github.com/yamesAI/open-permaculture-biohub-kit/blob/main/docs/TELEMETRY.md
+- Related Open Kits:
+  - Open E-Bike Conversion Kit: https://open-ebike-kit.yamesai.workers.dev/
+  - Open Solar Cold Room Kit: https://open-solar-coldroom-kit.yamesai.workers.dev/
+
+## Honest Safety & Verification Note
+Plans are uncertified open-source designs. Never wire mains AC (120V/230V) or DIY raw lithium cells. All water-saving and ecological metrics are `modeled_estimate` (`verified: false`).
