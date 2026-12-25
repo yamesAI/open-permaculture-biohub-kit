@@ -19,6 +19,7 @@ import {
   type SkillTier,
 } from './ui/beginnerGuide.ts';
 import { drawBioSolarChart, drawSoilChart } from './ui/charts.ts';
+import { renderBioHubLiveSvg } from './ui/liveVisual.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -103,6 +104,8 @@ function renderAll() {
 
   $<HTMLElement>('telem-sample').textContent = r.lastTelemetryLine;
   $<HTMLElement>('live-permaculture-tip').innerHTML = renderLivePermacultureTip(params, r);
+  const svgHost = document.getElementById('live-biohub-svg');
+  if (svgHost) svgHost.innerHTML = renderBioHubLiveSvg(params, r);
 
   drawCharts();
 }
