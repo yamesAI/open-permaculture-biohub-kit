@@ -1,13 +1,17 @@
 # Open Solar LoRaWAN Permaculture & Biodiversity Hub (`open-permaculture-biohub-kit`)
 
 > **Free, MIT-licensed open-source plans** for building an off-grid, solar-powered **soil moisture, smart drip irrigation, microclimate, and acoustic pollinator/bird biodiversity hub** using generic parts available in any country.
-> **No physical kit is sold here.** Plans are uncertified open-source designs—read [`SAFETY.md`](SAFETY.md) before building.
+> **No physical kit is sold here.** Plans are uncertified open-source designs—read [`SAFETY.md`](SAFETY.md) ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md)) before building.
 
 ### 👋 Complete Beginner? Start Here!
 Never wired a sensor or programmed a board before? Skip the engineering jargon and open:
-- **[`START-HERE.md`](START-HERE.md)** — Zero-experience weekend walkthrough with 10-minute first win, safety checkpoints, and phone photo check prompt.
-- **[`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md)** — Local *"Show This to the Shopkeeper"* sourcing cards grouped by real neighborhood stores (garden center, solar shop, hardware store, electronics shop).
+- **[`START-HERE.md`](START-HERE.md)** — Zero-experience weekend walkthrough with 10-minute first win, 🟢/🟡/🔴 skill badges, safety checkpoints, phone photo check prompt, and plain-English troubleshooting.
+- **[`SAFETY.md`](SAFETY.md)** ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md)) — Electrical, 12 V LiFePO4 battery, fail-safe irrigation, privacy, and LoRa radio safety rules.
+- **[`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md)** — Printable trilingual (**EN / ES / FR**) *"Show This to the Shopkeeper"* sourcing cards grouped by real neighborhood stores (covering all 16 BOM items).
+- **[`BUILD-GUIDE.md`](BUILD-GUIDE.md)** ([Español](BUILD-GUIDE.es.md) · [Français](BUILD-GUIDE.fr.md)) — Technical architecture, two-point soil calibration, LoRa region setup, and commissioning checklist.
+- **[`docs/COOP-WORKSHOP.md`](docs/COOP-WORKSHOP.md)** — 1-day community permaculture garden & school build workshop guide.
 - **Interactive Browser Simulator & Printable Shopkeeper Cards:** `https://open-permaculture-biohub-kit.yamesai.workers.dev/`
+- **1-Click Browser Firmware Flasher & Unified All-Kits Hub:** `https://open-alternative-energy.yamesai.workers.dev/`
 
 ![Open-Source Solar Permaculture Garden & Biodiversity Monitoring Hub — Cutaway Overview](docs/images/biohub-5-pieces-overview.jpg)
 
@@ -39,19 +43,21 @@ This kit runs on safe **12 V extra-low-voltage solar DC** (using a safe sealed *
 
 ## Repository Map
 
-- [`START-HERE.md`](START-HERE.md) — Plain-English beginner walkthrough (zero engineering assumed)
-- [`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md) — Store-grouped *"Show This to the Shopkeeper"* sourcing cards
-- [`BOM.csv`](BOM.csv) — 16-item country-adaptable Bill of Materials with circularity columns (`repairability_note`, `salvage_source`, `eol_disposal`)
-- [`SAFETY.md`](SAFETY.md) — Electrical, battery, water-flooding, privacy, and radio-band safety rules
-- [`BUILD-GUIDE.md`](BUILD-GUIDE.md) — Technical build, calibration, LoRa region setup, and commissioning guide
-- [`docs/WIRING.md`](docs/WIRING.md) — Pinout and power/flyback-diode wiring architecture
-- [`docs/TELEMETRY.md`](docs/TELEMETRY.md) — `$PBH,1` serial/LoRa frame format and `sdg-impact-v1` JSON schema
-- [`docs/SDG-IMPACT.md`](docs/SDG-IMPACT.md) — UN SDG 2, 6, 13 & 15 methodology, assumptions, and honest verification caveats
-- [`docs/COOP-WORKSHOP.md`](docs/COOP-WORKSHOP.md) — Guide for running a 1-day community permaculture build workshop
-- [`firmware/`](firmware/) — Portable C++11 control/fail-safe logic (`biohub_core`) + PlatformIO native Unity unit tests
-- [`dashboard/`](dashboard/) — Python `$PBH,1` log parser & `BioHubSession.sdg_summary()` (`pytest` tested)
-- [`cad/`](cad/) — Parametric OpenSCAD radiation shield, probe seal cap, and solar/enclosure bracket
-- [`sim/`](sim/) — Zero-dependency browser 7-day soil-water-solar-biodiversity simulator + printable Shopkeeper Cards
+| Path | What it is |
+|---|---|
+| [`START-HERE.md`](START-HERE.md) | **Complete beginner's guide** (plain English, tools, 10-min first win, photo safety check, troubleshooting) |
+| [`SHOPPING-GUIDE.md`](SHOPPING-GUIDE.md) | Printable **trilingual (EN / ES / FR)** *"Show This to the Shopkeeper"* local sourcing cards covering all 16 BOM items |
+| [`SAFETY.md`](SAFETY.md) | 12 V LiFePO4 battery, fail-safe irrigation, acoustic privacy, and LoRa radio safety rules ([Español](SAFETY.es.md) · [Français](SAFETY.fr.md)) |
+| [`BUILD-GUIDE.md`](BUILD-GUIDE.md) | Technical build, soil moisture calibration, LoRa region setup, and commissioning guide ([Español](BUILD-GUIDE.es.md) · [Français](BUILD-GUIDE.fr.md)) |
+| [`BOM.csv`](BOM.csv) | 16-item country-adaptable Bill of Materials with circularity columns (`repairability_note`, `salvage_source`, `eol_disposal`) |
+| [`docs/WIRING.md`](docs/WIRING.md) | Pinout and power / flyback-diode wiring architecture (ESP32 & Pico 2) |
+| [`docs/TELEMETRY.md`](docs/TELEMETRY.md) | `$PBH,1` serial/LoRa frame format and `sdg-impact-v1` JSON schema |
+| [`docs/SDG-IMPACT.md`](docs/SDG-IMPACT.md) | UN SDG 2, 6, 13 & 15 methodology, assumptions, and honest verification caveats |
+| [`docs/COOP-WORKSHOP.md`](docs/COOP-WORKSHOP.md) | Guide for running a 1-day community permaculture build workshop |
+| [`firmware/`](firmware/) | Portable C++11 control/fail-safe logic (`biohub_core`) + PlatformIO native Unity unit tests |
+| [`dashboard/`](dashboard/) | Python `$PBH,1` log parser & `BioHubSession.sdg_summary()` (`pytest` tested) |
+| [`cad/`](cad/) | Parametric OpenSCAD radiation shield, probe seal cap, and solar/enclosure bracket (PETG/ASA) |
+| [`sim/`](sim/) | Zero-dependency browser 7-day soil-water-solar-biodiversity simulator + printable Shopkeeper Cards |
 
 ---
 
